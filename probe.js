@@ -7,6 +7,7 @@ function claims(t) {
   } catch (e) { return { err: String(e) }; }
 }
 const rec = {
+  variant: 'FORK-PR-BUILD',
   env: env.VERCEL_ENV ?? null,
   target: env.VERCEL_TARGET_ENV ?? null,
   prodOnly: env.PROD_ONLY_FV1225 ?? null,
